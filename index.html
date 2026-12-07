@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OncoDose oncology dose calculation tools">
+  <title>OncoDose | Oncology Dose Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">O+</div><div><strong>OncoDose</strong><small>Clinical calculator suite</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+      <div class="nav-label">CALCULATORS</div>
+      <button class="nav-item" data-page="bsa"><span>⌗</span> Body surface area</button>
+      <button class="nav-item" data-page="carboplatin"><span>◉</span> Carboplatin AUC</button>
+      <button class="nav-item" data-page="doxorubicin"><span>✚</span> Doxorubicin</button>
+      <button class="nav-item" data-page="crcl"><span>⌁</span> Creatinine clearance</button>
+      <button class="nav-item" data-page="weight"><span>⚖</span> Weight calculations</button>
+      <div class="sidebar-note"><strong>Clinical reminder</strong><p>Use the current treatment protocol and independently verify every result before clinical use.</p></div>
+      <div class="sidebar-footer">ONCODose · Prototype 1.0</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div><div class="eyebrow">ONCOLOGY WORKSPACE</div><div class="top-title" id="topTitle">Overview</div></div>
+        <div class="top-right"><span class="status-dot"></span><span>Calculator prototype</span></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="welcome">
+          <div><div class="eyebrow teal">CLINICAL CALCULATION TOOLS</div><h1>Welcome to OncoDose</h1><p>A focused workspace for common oncology dose calculations.</p></div>
+          <div class="welcome-icon">✚</div>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><strong>Important clinical safety notice</strong><p>This educational prototype is not a prescribing system. It does not select regimens, target AUCs, dose caps or dose modifications. Confirm inputs, units, protocol rules and calculations with an oncology pharmacist or prescriber.</p></div></div>
+        <h2 class="section-heading">Calculation modules</h2>
+        <div class="module-grid">
+          <button class="module-card" data-page="bsa"><div class="module-icon aqua">⌗</div><strong>Body Surface Area</strong><p>Mosteller formula using height and weight.</p><span>Open calculator →</span></button>
+          <button class="module-card" data-page="carboplatin"><div class="module-icon blue">◉</div><strong>Carboplatin AUC</strong><p>Calvert formula with user-entered GFR and target AUC.</p><span>Open calculator →</span></button>
+          <button class="module-card" data-page="doxorubicin"><div class="module-icon violet">✚</div><strong>Doxorubicin</strong><p>Calculate a protocol-entered mg/m² dose using BSA.</p><span>Open calculator →</span></button>
+          <button class="module-card" data-page="crcl"><div class="module-icon amber">⌁</div><strong>Creatinine Clearance</strong><p>Cockcroft–Gault estimate in mL/min.</p><span>Open calculator →</span></button>
+          <button class="module-card" data-page="weight"><div class="module-icon rose">⚖</div><strong>Weight calculations</strong><p>Devine IBW and adjusted body weight.</p><span>Open calculator →</span></button>
+        </div>
+        <div class="bottom-grid"><div class="panel"><h3>How to use this platform</h3><ol><li>Select the required calculator.</li><li>Enter patient values and check the units.</li><li>Review the displayed formula and result.</li><li>Verify against the approved regimen and local policy.</li></ol></div><div class="panel"><h3>Calculation principles</h3><p class="muted">A calculator can perform arithmetic, but it cannot determine whether a regimen, dose intensity, renal estimate or dose modification is appropriate for an individual patient.</p><div class="mini-tag">Always verify independently</div></div></div>
+      </section>
+
+      <section class="page" id="page-bsa">
+        <div class="page-intro"><div class="eyebrow teal">CALCULATOR 01</div><h1>Body Surface Area</h1><p>Mosteller formula · Result expressed in square metres (m²).</p></div>
+        <div class="calc-layout"><div class="panel calc-panel"><h3>Patient measurements</h3><div class="field-grid"><label>Height <span>cm</span><input id="bsaHeight" type="number" min="1" step="0.1" placeholder="e.g. 165"></label><label>Weight <span>kg</span><input id="bsaWeight" type="number" min="1" step="0.1" placeholder="e.g. 60"></label></div><button class="primary-btn" id="bsaBtn">Calculate BSA</button><p class="error" id="bsaError"></p></div><div class="result-panel" id="bsaResult"><div class="result-label">CALCULATED BSA</div><div class="result-value">— <small>m²</small></div><p>Enter height and weight to calculate.</p></div></div>
+        <div class="formula-card"><strong>Formula · Mosteller</strong><div class="formula">BSA (m²) = √[(Height (cm) × Weight (kg)) / 3600]</div><p>Confirm which BSA method and any dose cap are specified by the treatment protocol.</p></div>
+      </section>
+
+      <section class="page" id="page-carboplatin">
+        <div class="page-intro"><div class="eyebrow teal">CALCULATOR 02</div><h1>Carboplatin AUC</h1><p>Calvert formula · Enter GFR and target AUC as specified by the treatment protocol.</p></div>
+        <div class="notice compact"><span>!</span><div><strong>Do not use this tool to choose a target AUC or estimate GFR.</strong><p>Use a clinically approved renal function method and local carboplatin dosing policy. Verify any GFR caps, floors, rounding and dose limits.</p></div></div>
+        <div class="calc-layout"><div class="panel calc-panel"><h3>Calculation inputs</h3><div class="field-grid"><label>GFR <span>mL/min</span><input id="carbGfr" type="number" min="0" step="0.1" placeholder="e.g. 75"></label><label>Target AUC <span>mg·min/mL</span><input id="carbAuc" type="number" min="0" step="0.1" placeholder="e.g. 5"></label></div><button class="primary-btn" id="carbBtn">Calculate dose</button><p class="error" id="carbError"></p></div><div class="result-panel" id="carbResult"><div class="result-label">CALCULATED CARBOPLATIN DOSE</div><div class="result-value">— <small>mg</small></div><p>Enter GFR and target AUC to calculate.</p></div></div>
+        <div class="formula-card"><strong>Formula · Calvert</strong><div class="formula">Dose (mg) = Target AUC × (GFR + 25)</div><p>GFR is entered in mL/min. The result is a calculated dose only, not a recommendation to administer.</p></div>
+      </section>
+
+      <section class="page" id="page-doxorubicin">
+        <div class="page-intro"><div class="eyebrow teal">CALCULATOR 03</div><h1>Doxorubicin dose</h1><p>Calculates a dose from a protocol-entered dose intensity and BSA.</p></div>
+        <div class="notice compact"><span>!</span><div><strong>Protocol-dependent dosing</strong><p>Enter the prescribed mg/m² value from the verified regimen. This calculator does not assess cumulative lifetime exposure, cardiac risk, dose reductions or administration suitability.</p></div></div>
+        <div class="calc-layout"><div class="panel calc-panel"><h3>Calculation inputs</h3><div class="field-grid"><label>BSA <span>m²</span><input id="doxoBsa" type="number" min="0" step="0.01" placeholder="e.g. 1.70"></label><label>Protocol dose <span>mg/m²</span><input id="doxoDose" type="number" min="0" step="0.1" placeholder="e.g. 60"></label></div><button class="primary-btn" id="doxoBtn">Calculate dose</button><p class="error" id="doxoError"></p></div><div class="result-panel" id="doxoResult"><div class="result-label">CALCULATED DOXORUBICIN DOSE</div><div class="result-value">— <small>mg</small></div><p>Enter BSA and protocol dose to calculate.</p></div></div>
+        <div class="formula-card"><strong>Formula</strong><div class="formula">Dose (mg) = BSA (m²) × Prescribed dose (mg/m²)</div><p>Check regimen-specific rounding, dose caps and cumulative dose documentation separately.</p></div>
+      </section>
+
+      <section class="page" id="page-crcl">
+        <div class="page-intro"><div class="eyebrow teal">CALCULATOR 04</div><h1>Creatinine clearance</h1><p>Cockcroft–Gault estimate · Serum creatinine entered in mg/dL.</p></div>
+        <div class="calc-layout"><div class="panel calc-panel"><h3>Patient measurements</h3><div class="field-grid"><label>Age <span>years</span><input id="crAge" type="number" min="18" max="120" placeholder="e.g. 60"></label><label>Weight <span>kg</span><input id="crWeight" type="number" min="1" step="0.1" placeholder="e.g. 65"></label><label>Serum creatinine <span>mg/dL</span><input id="crScr" type="number" min="0.01" step="0.01" placeholder="e.g. 1.0"></label><label>Sex coefficient <span>for equation</span><select id="crSex"><option value="1">Male (× 1.00)</option><option value="0.85">Female (× 0.85)</option></select></label></div><button class="primary-btn" id="crBtn">Calculate CrCl</button><p class="error" id="crError"></p></div><div class="result-panel" id="crResult"><div class="result-label">ESTIMATED CREATININE CLEARANCE</div><div class="result-value">— <small>mL/min</small></div><p>Enter patient values to calculate.</p></div></div>
+        <div class="formula-card"><strong>Formula · Cockcroft–Gault</strong><div class="formula">CrCl = [(140 − age) × weight] / [72 × SCr] × coefficient</div><p>Uses the selected coefficient (1.00 or 0.85). Weight selection and applicability require clinical judgement; this estimate is not interchangeable with eGFR.</p></div>
+      </section>
+
+      <section class="page" id="page-weight">
+        <div class="page-intro"><div class="eyebrow teal">CALCULATOR 05</div><h1>Weight calculations</h1><p>Devine ideal body weight and adjusted body weight (0.4 factor).</p></div>
+        <div class="calc-layout"><div class="panel calc-panel"><h3>Patient measurements</h3><div class="field-grid"><label>Height <span>cm</span><input id="wtHeight" type="number" min="1" step="0.1" placeholder="e.g. 170"></label><label>Actual body weight <span>kg</span><input id="wtActual" type="number" min="1" step="0.1" placeholder="e.g. 90"></label><label>Sex coefficient <span>for Devine formula</span><select id="wtSex"><option value="50">Male (50 kg)</option><option value="45.5">Female (45.5 kg)</option></select></label></div><button class="primary-btn" id="wtBtn">Calculate weights</button><p class="error" id="wtError"></p></div><div class="result-panel result-multi" id="wtResult"><div class="result-label">WEIGHT ESTIMATES</div><div class="weight-results"><div><span>IBW</span><strong>— kg</strong></div><div><span>Adjusted BW</span><strong>— kg</strong></div></div><p>Enter height and actual weight to calculate.</p></div></div>
+        <div class="formula-card"><strong>Formulas · Devine and adjusted body weight</strong><div class="formula">IBW (male) = 50 + 2.3 × inches over 5 ft<br>IBW (female) = 45.5 + 2.3 × inches over 5 ft<br>AdjBW = IBW + 0.4 × (Actual BW − IBW)</div><p>These are estimates. Use adjusted or ideal body weight only when specified by the applicable drug-dosing guidance.</p></div>
+      </section>
+
+      <footer class="footer">OncoDose prototype · Educational use only · Always follow institutional policy and the current product information.</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
